@@ -8,8 +8,8 @@ from linebot.v3.webhooks import MessageEvent, TextMessageContent
 app = Flask(__name__)
 
 # 請把下面兩組密碼替換成你記事本裡的密碼（保留外面的雙引號）
-CHANNEL_ACCESS_TOKEN = "dvGgTJoW3foaGqfk+bpPHqMtP/cNYbpkQuC81xEvRc5hwplZzKsFzZ0IPiSYWYWkVqw43d2rgK6IAVuZWzx7eD8UmBIteKVmkOEpBExACJODv3Z92Sxk7Hc9e6CKZfQp4mhIq693W6yfFpKBjAsZGgdB04t89/1O/w1cDnyilFU="
-CHANNEL_SECRET = "21dbb6465dd9b690c560956b9420cdcf"
+CHANNEL_ACCESS_TOKEN = "dvGgTJoW3foaGqfk+bpPHqMtP/cNYbpkQuC81xEvRc5hwplZzKsFzZ0IPiSYWYWkVqw43d2rgK6IAVuZWzx7eD8UmBIteKVmkOEpBExACJODv3Z92Sxk7Hc9e6CKZfQp4mhIq693W6yfFpKBjAsZGgdB04t89/1O/w1cDnyilFU=_Token"
+CHANNEL_SECRET = "21dbb6465dd9b690c560956b9420cdcf_Secret"
 
 configuration = Configuration(access_token=CHANNEL_ACCESS_TOKEN)
 handler = WebhookHandler(CHANNEL_SECRET)
