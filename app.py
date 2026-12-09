@@ -7,20 +7,21 @@ from linebot.v3.webhooks import MessageEvent, TextMessageContent
 
 app = Flask(__name__)
 
-# 請把下面兩組密碼替換成你記事本裡的密碼（保留外面的雙引號）
-CHANNEL_ACCESS_TOKEN = os.environ.get("CHANNEL_ACCESS_TOKEN")
-CHANNEL_SECRET = os.environ.get("CHANNEL_SECRET")
+# 請確認前後沒有空白鍵，且保留雙引號
+CHANNEL_ACCESS_TOKEN = "dvGgTJoW3foaGqfk+bpPHqMtP/cNYbpkQuC81xEvRc5hwplZzKsFzZ0IPiSYWYWkVqw43d2rgK6IAVuZWzx7eD8UmBIteKVmkOEpBExACJODv3Z92Sxk7Hc9e6CKZfQp4mhIq693W6yfFpKBjAsZGgdB04t89/1O/w1cDnyilFU="
+CHANNEL_SECRET = "21dbb6465dd9b690c560956b9420cdcf"
 
 configuration = Configuration(access_token=CHANNEL_ACCESS_TOKEN)
 handler = WebhookHandler(CHANNEL_SECRET)
 
 @app.route("/callback", methods=['POST'])
 def callback():
-    signature = request.headers['X-Line-Signature']
+    signature = request.headers.get('X-Line-Signature', '')
     body = request.get_data(as_text=True)
     try:
         handler.handle(body, signature)
     except InvalidSignatureError:
+        print(f"【密碼驗證失敗】目前程式裡的 Secret 長度為: {len(CHANNEL_SECRET)}，前4碼為: {CHANNEL_SECRET[:4]}")
         abort(400)
     return 'OK'
 
@@ -28,7 +29,6 @@ def callback():
 def handle_message(event):
     with ApiClient(configuration) as api_client:
         line_bot_api = MessagingApi(api_client)
-        # 這行就是「你傳什麼，它就學你說什麼」
         line_bot_api.reply_message_with_http_info(
             ReplyMessageRequest(
                 reply_token=event.reply_token,
